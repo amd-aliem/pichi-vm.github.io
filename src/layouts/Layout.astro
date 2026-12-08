@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: Advanced Micro Devices, Inc.
 // SPDX-License-Identifier: Apache-2.0
 import "../styles/global.css";
+import { withBase } from "../lib/paths";
 
 // Per-page <head> metadata. Defaults describe the site as a whole so a simple
 // page can render <Layout> with no props; pages that want their own title /
@@ -22,7 +23,7 @@ const {
 
 // Absolute URLs for canonical + social tags, derived from `site` in astro.config.
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImageUrl = new URL(ogImage, Astro.site).href;
+const ogImageUrl = new URL(withBase(ogImage), Astro.site).href;
 ---
 
 <!doctype html>
@@ -30,8 +31,8 @@ const ogImageUrl = new URL(ogImage, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/pichi-logo.svg" />
-    <link rel="icon" type="image/png" href="/pichi-logo.png" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/pichi-logo.svg")} />
+    <link rel="icon" type="image/png" href={withBase("/pichi-logo.png")} />
     <link rel="canonical" href={canonical} />
     <title>{title}</title>
     <meta name="description" content={description} />

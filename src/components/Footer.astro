@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: Advanced Micro Devices, Inc.
 // SPDX-License-Identifier: Apache-2.0
 import type { FooterContent } from "../content/schema";
+import { withBase } from "../lib/paths";
 interface Props {
   content: FooterContent;
 }
@@ -26,7 +27,7 @@ const { content } = Astro.props;
     </div>
   </div>
   <div class="wrap colophon">
-    <a class="wordmark" href="/">
+    <a class="wordmark" href={withBase("/")}>
       pichi.
     </a>
     <a href={content.licenseHref}>{content.license}</a>

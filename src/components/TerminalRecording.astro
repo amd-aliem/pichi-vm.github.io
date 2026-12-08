@@ -2,11 +2,13 @@
 // SPDX-FileCopyrightText: Advanced Micro Devices, Inc.
 // SPDX-License-Identifier: Apache-2.0
 import type { RecordingContent } from "../content/schema";
+import { withBase } from "../lib/paths";
 import "asciinema-player/dist/bundle/asciinema-player.css";
 interface Props {
   content: RecordingContent;
 }
 const { content } = Astro.props;
+const recordingSrc = withBase(content.src);
 ---
 
 <section class="demo-section section" id="demo" aria-labelledby="demo-title">
@@ -36,7 +38,7 @@ const { content } = Astro.props;
       </div>
       <div
         data-recording
-        data-src={content.src}
+        data-src={recordingSrc}
         data-cols={content.cols}
         data-rows={content.rows}
         data-markers={JSON.stringify(content.markers)}
@@ -51,7 +53,7 @@ const { content } = Astro.props;
       <div>
         <slot name="caption" />
       </div>
-      <a href={content.src} download>
+      <a href={recordingSrc} download>
         {content.downloadLabel}
         <span aria-hidden="true"> ↓</span>
       </a>

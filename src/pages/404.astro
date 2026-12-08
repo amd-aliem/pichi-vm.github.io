@@ -4,6 +4,7 @@
 import Layout from "../layouts/Layout.astro";
 import TopBar from "../components/TopBar.astro";
 import { landing } from "../content/schema";
+import { withBase } from "../lib/paths";
 ---
 
 <Layout
@@ -13,12 +14,12 @@ import { landing } from "../content/schema";
   <TopBar
     links={landing.navigation.map((link) => ({
       ...link,
-      href: link.href.startsWith("#") ? `/${link.href}` : link.href,
+      href: link.href.startsWith("#") ? withBase(`/${link.href}`) : link.href,
     }))}
   />
   <main id="main" class="wrap notfound">
     <img
-      src="/pichi-logo.svg"
+      src={withBase("/pichi-logo.svg")}
       width="180"
       height="180"
       alt="Pichi the armadillo"
@@ -26,7 +27,7 @@ import { landing } from "../content/schema";
     <p class="eyebrow">404 / A wrong turn</p>
     <h1>Nothing in this shell.</h1>
     <p>That page doesn’t exist. Let’s get you back to Pichi.</p>
-    <a class="btn" href="/">
+    <a class="btn" href={withBase("/")}>
       Back to home <span aria-hidden="true">↗</span>
     </a>
   </main>

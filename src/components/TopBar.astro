@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: Advanced Micro Devices, Inc.
 // SPDX-License-Identifier: Apache-2.0
 import type { LinkContent } from "../content/schema";
+import { withBase } from "../lib/paths";
 interface Props {
   links: LinkContent[];
 }
@@ -10,7 +11,7 @@ const { links } = Astro.props;
 
 <div class="wrap">
   <header class="topbar">
-    <a class="wordmark" href="/" aria-label="Pichi home">
+    <a class="wordmark" href={withBase("/")} aria-label="Pichi home">
       pichi<span aria-hidden="true">.</span>
     </a>
     <nav aria-label="Main navigation">
