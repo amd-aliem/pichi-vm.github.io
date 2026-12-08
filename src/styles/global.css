@@ -212,10 +212,12 @@ h3 {
   padding: 0.12em 0.4em;
 }
 /* Shiki emits <pre class="astro-code">…<code>. Reset the inline <code> styling
-   inside it and wrap the block in the demo terminal's dark shell. */
+   inside it and wrap the block in the demo terminal's chrome: a softer,
+   green-tinted dark that matches the recording's title bar rather than the
+   near-black body, so the tokens read against it. */
 .prose pre {
-  background: #111111 !important;
-  border: 1px solid #343b35;
+  background: #202621 !important;
+  border: 1px solid #353c36;
   border-radius: 10px;
   box-shadow: 0 18px 50px #17231c18;
   padding: 1rem 1.15rem;
