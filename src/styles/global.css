@@ -232,6 +232,52 @@ h3 {
   padding: 0;
   font-size: inherit;
 }
+/* Copy-to-clipboard button, injected by DocsShell around each <pre>. The button
+   sits over the code block's top-right corner and fades in on hover/focus, like
+   GitHub's. It stays visible once focused for keyboard users. */
+.code-block {
+  position: relative;
+}
+.code-block .copy-button {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid #353c36;
+  border-radius: 6px;
+  background: #2b322c;
+  color: #bfc7c0;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 150ms,
+    color 150ms,
+    background 150ms,
+    border-color 150ms;
+}
+.code-block:hover .copy-button,
+.code-block .copy-button:focus-visible {
+  opacity: 1;
+}
+.code-block .copy-button:hover {
+  background: #343b35;
+  color: #f6f3eb;
+}
+.code-block .copy-button.copied {
+  opacity: 1;
+  color: #8fcb9b;
+  border-color: #3c6135;
+}
+@media (hover: none) {
+  .code-block .copy-button {
+    opacity: 1;
+  }
+}
 .prose blockquote {
   margin-inline: 0;
   padding: 0.25rem 0 0.25rem 1.1rem;
