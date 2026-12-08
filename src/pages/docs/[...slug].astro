@@ -1,0 +1,56 @@
+---
+// SPDX-FileCopyrightText: Advanced Micro Devices, Inc.
+// SPDX-License-Identifier: Apache-2.0
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import TopBar from "../../components/TopBar.astro";
+import Footer from "../../components/Footer.astro";
+import DocsShell from "../../components/DocsShell.astro";
+import { landing, prose } from "../../content/schema";
+import { withBase } from "../../lib/paths";
+
+export async function getStaticPaths() {
+  const docs = await getCollection("docs");
+  return docs.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+// Sidebar list: every doc, sorted by order then title.
+const docs = (await getCollection("docs"))
+  .sort(
+    (a, b) =>
+      a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
+  )
+  .map((doc) => ({ slug: doc.id, title: doc.data.title }));
+
+// Rewrite homepage anchor links to resolve back on `/`; prefix root-relative
+// links with the base. External links pass through.
+const navLinks = landing.navigation.map((link) => ({
+  ...link,
+  href: link.href.startsWith("#")
+    ? withBase(`/${link.href}`)
+    : link.href.startsWith("/")
+      ? withBase(link.href)
+      : link.href,
+}));
+---
+
+<Layout
+  title={`${entry.data.title} — Pichi`}
+  description={entry.data.description}
+>
+  <TopBar links={navLinks} />
+  <main id="main">
+    <DocsShell docs={docs} current={entry.id}>
+      <Content />
+    </DocsShell>
+  </main>
+  <Footer content={landing.footer}>
+    <p slot="intro">{prose.footerIntro}</p>
+  </Footer>
+</Layout>

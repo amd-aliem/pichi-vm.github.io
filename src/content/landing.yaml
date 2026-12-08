@@ -4,6 +4,7 @@ navigation:
   - { label: Demo, href: "#demo" }
   - { label: Inside an image, href: "#design" }
   - { label: Project status, href: "#status" }
+  - { label: Docs, href: "/docs" }
   - { label: GitHub, href: "https://github.com/pichi-vm" }
 
 hero:

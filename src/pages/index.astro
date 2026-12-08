@@ -9,10 +9,18 @@ import TerminalRecording from "../components/TerminalRecording.astro";
 import LayerStack from "../components/LayerStack.astro";
 import SplitPanel from "../components/SplitPanel.astro";
 import Footer from "../components/Footer.astro";
+import { withBase } from "../lib/paths";
+
+// On the homepage, `#` anchors resolve in-page as-is; root-relative links like
+// `/docs` need the base prefix so they resolve under a project subpath.
+const navLinks = landing.navigation.map((link) => ({
+  ...link,
+  href: link.href.startsWith("/") ? withBase(link.href) : link.href,
+}));
 ---
 
 <Layout>
-  <TopBar links={landing.navigation} />
+  <TopBar links={navLinks} />
   <main id="main">
     <Hero content={landing.hero}>
       <p slot="intro">{prose.heroSub}</p>
