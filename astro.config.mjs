@@ -29,6 +29,11 @@ const { site, base } = resolveDeploy();
 export default defineConfig({
   site,
   base,
+  // Dark fenced-code blocks for docs, matching the demo terminal's palette.
+  // Shiki ships with Astro, so this needs no extra dependency.
+  markdown: {
+    shikiConfig: { theme: "github-dark", wrap: true },
+  },
   // Emits sitemap-index.xml + sitemap-0.xml from `site` above.
   integrations: [sitemap()],
   vite: {

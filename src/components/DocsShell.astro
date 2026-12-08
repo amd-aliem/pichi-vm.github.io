@@ -1,0 +1,99 @@
+---
+// SPDX-FileCopyrightText: Advanced Micro Devices, Inc.
+// SPDX-License-Identifier: Apache-2.0
+import { withBase } from "../lib/paths";
+
+// Presentation-only shell for a single doc page: a sidebar of sibling docs on
+// the left and the rendered article (default slot) on the right. The page
+// passes the pre-sorted doc list and the current slug; this component owns
+// layout and the active-link marking only.
+interface Props {
+  docs: { slug: string; title: string }[];
+  current: string;
+}
+const { docs, current } = Astro.props;
+---
+
+<div class="wrap docs-shell">
+  <nav class="docs-nav" aria-label="Docs">
+    <p class="eyebrow">Docs</p>
+    <ul>
+      {docs.map((doc) => (
+        <li>
+          <a
+            href={withBase(`/docs/${doc.slug}`)}
+            aria-current={doc.slug === current ? "page" : undefined}
+          >
+            {doc.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <article class="prose">
+    <slot />
+  </article>
+</div>
+<style>
+  .docs-shell {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: 3rem;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    align-items: start;
+  }
+  .docs-nav {
+    position: sticky;
+    top: 2rem;
+  }
+  .docs-nav .eyebrow {
+    margin-bottom: 1rem;
+  }
+  .docs-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    border-left: 1px solid var(--border);
+  }
+  .docs-nav a {
+    display: block;
+    padding: 0.45rem 0 0.45rem 1rem;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-size: 0.95rem;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .docs-nav a:hover {
+    color: var(--fg);
+  }
+  .docs-nav a[aria-current="page"] {
+    color: var(--fg);
+    font-weight: 600;
+    border-left-color: var(--accent);
+  }
+  @media (max-width: 900px) {
+    .docs-shell {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .docs-nav {
+      position: static;
+    }
+    .docs-nav ul {
+      border-left: none;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+    .docs-nav a {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      padding: 0 0 0 1rem;
+      border-left: 2px solid transparent;
+    }
+  }
+</style>
