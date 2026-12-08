@@ -40,7 +40,7 @@ sudo dnf copr enable npmccallum/pichi
 sudo dnf install pichi
 ```
 
-**Ubuntu** (the PPA is `pichi`, not `pichi-vm`):
+**Ubuntu**
 
 ```sh
 sudo add-apt-repository ppa:nmccallum/pichi
