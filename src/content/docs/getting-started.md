@@ -1,12 +1,12 @@
 ---
 title: "Getting started: your first pichi VM"
-description: "Install pichi, boot a ready-made image, and build your own Fedora VM that boots straight to a root shell."
+description: "Install pichi, boot a ready-made image, and build your own Ubuntu VM that boots straight to a root shell."
 order: 1
 ---
 
 # Getting started: your first pichi VM
 
-This guide goes from nothing to a Fedora VM with a root shell. You will:
+This guide goes from nothing to an Ubuntu VM with a root shell. You will:
 
 1. Install pichi.
 2. Boot a ready-made image to confirm the install works.
@@ -127,22 +127,19 @@ cd ~/hello-shell
 
 ### `pichi.yaml`
 
-The plan reads top to bottom as: start from Fedora, make the console log in as
+The plan reads top to bottom as: start from Ubuntu, make the console log in as
 root, boot to a normal shell.
 
 ```yaml
-# Your first pichi image: Fedora that boots straight to a root shell.
+# Your first pichi image: Ubuntu that boots straight to a root shell.
 version: 1
 
 stages:
-  # One stage: start from the Fedora base and add a console autologin.
+  # One stage: start from the Ubuntu base and add a console autologin.
+  # The base already ships agetty/login, so no package install is needed.
   interactive:
-    extend: ghcr.io/pichi-vm/fedora:43
+    extend: ghcr.io/pichi-vm/ubuntu:26.04
     steps:
-      # agetty + /bin/login (needed for the shell prompt).
-      - exec:
-          command: dnf -y --setopt=install_weak_deps=False install util-linux
-          network: true
       # Drop-in that makes the console getty log in as root automatically.
       - copy:
           path: autologin.conf
@@ -151,10 +148,10 @@ stages:
 image:
   # Use the stage above as the root filesystem.
   root: interactive
-  # Reuse the Fedora base's kernel (no kernel build needed), and tweak the
+  # Reuse the Ubuntu base's kernel (no kernel build needed), and tweak the
   # boot settings so an interactive login shell appears on the console.
   boot:
-    inherit: ghcr.io/pichi-vm/fedora:43
+    inherit: ghcr.io/pichi-vm/ubuntu:26.04
     extend:
       kernel.console: hvc0 # the pichi console device
       kernel.systemd.unit: multi-user.target # boot to a normal multi-user system
@@ -170,8 +167,10 @@ requirements:
 
 `stages` is the work: extend a base image, run steps on it. `image` is the
 result: which stage is the root filesystem and how it boots. `extend` adds to an
-image; `inherit` reuses its kernel so you don't build one. The full key
-reference lives in the [conglobate docs](https://github.com/pichi-vm/conglobate).
+image; `inherit` reuses its kernel so you don't build one. The Ubuntu base
+already ships the login tools, so a single `copy` is all this image needs. The
+full key reference lives in the
+[conglobate docs](https://github.com/pichi-vm/conglobate).
 
 ### `autologin.conf`
 
@@ -199,9 +198,8 @@ pichi build . -t hello-shell
 ```
 
 The build itself runs in a pichi VM: `pichi build` boots the build appliance
-from step 3, runs your steps inside it (pichi supplies the network the `dnf`
-step needs), and imports the result. On success you'll see
-`imported hello-shell:1`. Confirm it:
+from step 3, runs your steps inside it, and imports the result. On success
+you'll see `imported hello-shell`. Confirm it:
 
 ```sh
 pichi images          # hello-shell  latest  ✓ (bootable)
@@ -216,8 +214,8 @@ pichi run -it hello-shell --memory 2g --cpus 2
 After the boot messages, you land at a root prompt:
 
 ```
-fedora login: root (automatic login)
-[root@fedora ~]#
+ubuntu login: root (automatic login)
+root@ubuntu:~#
 ```
 
 Try `uname -a`, `cat /etc/os-release`, `ls /`. To leave, type `poweroff`, or
